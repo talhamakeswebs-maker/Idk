@@ -1485,7 +1485,7 @@ var others=new Map(),deadT=0,fired=false;
 var link=null,joined=false,connecting=false,room=1,joinedAt=0,myId=Math.random().toString(36).slice(2,8),myName="Player "+(100+Math.random()*900|0),myK=0,myD=0,safeT=0;
 var status="not connected";
 // Replace this with the Worker URL produced by `wrangler deploy`.
-var WS_ENDPOINT="wss://YOUR-WORKER-SUBDOMAIN.workers.dev/ws",MAX=20;
+var WS_ENDPOINT="wss://idk.muttakintalha509.workers.dev/ws",MAX=20;
 function respawn(){
   const [a,b]=SPAWNS[Math.random()*SPAWNS.length|0],[x,z]=centre(nearestFree(a,b));
   Object.assign(P,{x,y:0,z,vx:0,vy:0,vz:0,yaw:Math.atan2(-x,z),pitch:0});
@@ -1582,10 +1582,10 @@ class P2PLink{
 addEventListener("pagehide",()=>{if(link)link.close();});
 function join(){
   if(joined||connecting)return;
-  if(typeof Peer=="undefined"){status="connection library blocked";say("Could not load multiplayer. Check your internet",4);return;}
+  
   noRejoin=false;myK=myD=0;room=1;connecting=true;status="connecting";say("Connecting to the arena...",3);
   let c;
-  try{c=link=new P2PLink();}catch(e){connecting=false;status="connection failed";say("Could not connect to multiplayer server",4);return;}
+  try{c=link=new WebSocket(WS_ENDPOINT+"?room="+encodeURIComponent(ROOM_ID));}catch(e){connecting=false;status="connection failed";say("Could not connect to multiplayer server",4);return;}
   c.addEventListener("open",()=>{if(link!==c)return;send({t:"join",n:myName,d:deviceId()});status="checking room capacity";});
   c.addEventListener("message",ev=>{
     if(link!==c)return;
